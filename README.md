@@ -1,6 +1,6 @@
 # Kawabe Family History
 
-The GitHub Pages library includes English and Japanese web readers and searchable PDFs for *Nihonbashi Pulpit*, Vol. I, and *Brother Kawabe*. The family history and annotated bibliography are also available on the site.
+The GitHub Pages library includes English and Japanese web readers and searchable US Letter PDFs (8.5 × 11 inches) for *Nihonbashi Pulpit*, Vol. I, and *Brother Kawabe*. The family history and annotated bibliography are also available on the site.
 
 | Book | English reader | Japanese reader | Editable typesetting |
 | --- | --- | --- | --- |
