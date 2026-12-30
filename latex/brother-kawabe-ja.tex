@@ -1,43 +1,10 @@
 % !TEX program = xelatex
 % Compile with: tectonic -o .. brother-kawabe-ja.tex
-\documentclass[10pt,a5paper,oneside,openany]{book}
+\documentclass[11pt,a5paper,oneside,openany]{book}
 
-\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,headheight=14pt,headsep=7mm,footskip=10mm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\usepackage{graphicx}
-\setmainfont{Georgia}
-\setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}
-\setCJKsansfont[BoldFont={Hiragino Kaku Gothic ProN W6}]{Hiragino Kaku Gothic ProN W3}
-\newfontfamily\jpfont{Hiragino Mincho ProN W3}
-\setCJKfamilyfont{fallback}{Arial Unicode MS}
+\usepackage{kawabe-book}
 \XeTeXlinebreaklocale "ja"
-\XeTeXlinebreakskip=0pt plus 1pt
-\xeCJKsetcharclass{"2010}{"2027}{0}
-\usepackage{xcolor}
-\definecolor{kawabeink}{HTML}{1B2B2A}
-\definecolor{kawabemuted}{HTML}{5A6B69}
-\definecolor{kawabeaccent}{HTML}{1F534C}
-\definecolor{kawabegold}{HTML}{9E7B43}
-\definecolor{kawabeframe}{HTML}{D3DCD6}
-\definecolor{kawabepaper}{HTML}{F6F4EC}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{setspace}
-\usepackage{booktabs}
-\usepackage[unicode,colorlinks=true,linkcolor=kawabeink,urlcolor=kawabeaccent,citecolor=kawabeaccent]{hyperref}
-\urlstyle{same}
-\usepackage{bookmark}
-\color{kawabeink}
-\emergencystretch=2em
-\widowpenalty=10000
-\clubpenalty=10000
 
-\makeatletter
-\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{2.2em}}
-\makeatother
-
-\newcommand{\pnum}[1]{{\scriptsize\color{kawabemuted}\,[#1]\,}}
 \newcommand{\fnbox}[1]{%
   \par\smallskip\noindent\fcolorbox{kawabeframe}{kawabepaper}{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
@@ -45,76 +12,44 @@
     \end{minipage}%
   }\par\smallskip
 }
-\newcommand{\platefigure}[3]{%
-  \par\medskip\begin{center}
-  \fboxsep=2mm\fboxrule=0.45pt
-  \fcolorbox{kawabegold}{kawabepaper}{%
-    \includegraphics[width=0.78\textwidth,height=0.58\textheight,keepaspectratio]{#1}%
-  }
-  \par\vspace{2.5mm}
-  \begin{minipage}{0.88\textwidth}\centering\footnotesize\color{kawabemuted}
-  \textbf{\color{kawabeaccent}#2}\par\smallskip #3
-  \end{minipage}
-  \end{center}\par\medskip
-}
-
 \hypersetup{
   pdftitle={河辺貞吉伝 —— Brother Kawabe（日本語完訳版）},
   pdfauthor={グレン・ウィリアムソン},
   pdfsubject={Glen Williamson著『Brother Kawabe』日本語完訳版（序文・全11章・歴史写真図版・付録A〜C）}
 }
-\setstretch{1.36}
+\setstretch{1.20}
 \setlength{\parindent}{1em}
-\setlength{\parskip}{0.24em}
+\setlength{\parskip}{0.10em}
 \renewcommand{\contentsname}{目　次}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{kawabemuted}\leftmark}
-\fancyhead[R]{\footnotesize\color{kawabemuted}河辺貞吉伝 —— Brother Kawabe}
-\fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{kawabeframe}\leaders\hrule height \headrulewidth\hfill}}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\bookrunning{河辺貞吉伝 —— Brother Kawabe}
 
 \begin{document}
 \frontmatter
 
-% --- Heirloom Framed Title Page ---
-\begin{titlepage}
-\thispagestyle{empty}
-\centering
-\fboxsep=6mm\fboxrule=1.2pt
-\noindent\fcolorbox{kawabeaccent}{white}{%
-  \fboxsep=7mm\fboxrule=0.45pt
-  \fcolorbox{kawabegold}{white}{%
-    \begin{minipage}[c][138mm][c]{\dimexpr\textwidth-29mm\relax}
-      \centering
-      {\small\color{kawabeaccent}河辺家歴史資料アーカイブ・日本語完訳版\par}
-      \vspace{11mm}
-      {\Huge\bfseries 河辺貞吉伝\par}
-      \vspace{4mm}
-      {\Large\itshape\color{kawabemuted}Brother Kawabe\par}
-      \vspace{8mm}
-      {\color{kawabegold}\rule{34mm}{0.8pt}\par}
-      \vspace{9mm}
-      {\Large グレン・ウィリアムソン　著\par}
-      \vspace{3mm}
-      {\small\color{kawabemuted}Glen Williamson\par}
-      \vspace{5mm}
-      {\footnotesize\color{kawabemuted}序文：エルマー・E・パーソンズ監督\\
-      付録：K・ラヴァーン・スナイダー／ルース・マイランダー／バイロン・S・ラムソン\par}
-      \vfill
-      {\small\color{kawabeaccent}\textbf{原書全頁・日本語完訳版}\par}
-      \vspace{2mm}
-      {\footnotesize\color{kawabemuted}原書刊行：Light and Life Press（インディアナ州ウィノナ・レイク）\par}
-      \vspace{3mm}
-      {\scriptsize\color{kawabemuted}Kawabe Family History Digital Archive\\
-      \href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
-    \end{minipage}%
-  }%
-}
-\end{titlepage}
+\begin{booktitle}
+{\small\sffamily\color{kawabeaccent}河辺家歴史資料アーカイブ・日本語完訳版\par}
+\vspace{14mm}
+{\fontsize{34}{40}\selectfont 河辺貞吉伝\par}
+\vspace{4mm}
+{\Large\itshape\color{kawabemuted}Brother Kawabe\par}
+\vspace{8mm}
+\sectionrule\par
+\vspace{9mm}
+{\Large グレン・ウィリアムソン　著\par}
+\vspace{3mm}
+{\small\color{kawabemuted}Glen Williamson\par}
+\vspace{5mm}
+{\footnotesize\color{kawabemuted}序文：エルマー・E・パーソンズ監督\\
+付録：K・ラヴァーン・スナイダー／ルース・マイランダー／バイロン・S・ラムソン\par}
+\vspace{8mm}
+{\small\sffamily\color{kawabeaccent}\textbf{原書全頁・日本語完訳版}\par}
+\vspace{2mm}
+{\footnotesize\color{kawabemuted}原書刊行：Light and Life Press（インディアナ州ウィノナ・レイク）\par}
+\vspace{3mm}
+{\scriptsize\color{kawabemuted}Kawabe Family History Digital Archive\\
+\href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
+\end{booktitle}
 
 % --- Original Cover & 1921 Portrait Plates ---
 \clearpage
@@ -155,7 +90,7 @@
 \thispagestyle{plain}
 \vspace*{32mm}
 \begin{center}
-{\small\color{kawabegold}―― 献　辞 ――\par}
+\sectionlabel{献辞}\par
 \vspace{8mm}
 \fcolorbox{kawabegold}{kawabepaper}{%
   \begin{minipage}{0.82\textwidth}
@@ -175,10 +110,10 @@
 \phantomsection\addcontentsline{toc}{chapter}{翻訳凡例}
 \markboth{翻訳凡例}{}
 \thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries 翻訳凡例}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}
-\end{center}\vspace{8pt}
+\begin{flushleft}
+{\LARGE 翻訳凡例}\par\vspace{6pt}
+\sectionrule
+\end{flushleft}\vspace{6pt}
 本書は、グレン・ウィリアムソン博士（Dr.\ Glen Williamson）による河辺貞吉（1864–1953）の英語伝記 \textit{Brother Kawabe}（Light and Life Press, Winona Lake, Indiana 刊）の家蔵本全頁（表紙・献辞・序文・全11章・歴史写真図版6頁・付録A〜C・裏表紙）を日本語に完訳し、LaTeX にて組版したものである。
 
 人名・地名・教会名は河辺家歴史資料アーカイブの表記に統一し、原書の書名および本文中の「Brother Kawabe」は敬意を込めて「河辺兄弟」と訳出した。原書の頁番号は参考のため各段落の開始箇所に \pnum{p.\,N} の形式で記し、頁をまたぐ文章は日本語として自然に通読できるよう統合している。
@@ -186,7 +121,7 @@
 歴史的記述・見解および1970年代当時の宣教統計は原著者の記述を忠実に訳出したものであり、巻末の付録A（K・ラヴァーン・スナイダー）、付録B（ルース・マイランダー）、付録C（バイロン・S・ラムソン）も全文を収録した。
 
 \clearpage
-\tableofcontents
+\bookcontents
 \mainmatter
 \clearpage
 \phantomsection
@@ -194,12 +129,12 @@
 \markboth{序文}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\LARGE\bfseries 序文}\par\vspace{6pt}
+\begin{flushleft}
+{\LARGE 序文}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}エルマー・E・パーソンズ監督 著}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 7–8 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,7}河辺貞吉は偉大なキリスト者であった。彼は長く、実り豊かで、揺るぎない生涯を送った。封建時代の日本に生まれ、その人生は激動と急激な変革の時代を駆け抜けた。相次ぐ地震のように、彼の祖国は中世社会から近代世界へと移行する衝撃に苛まれた。産業革命、遅れて始まった植民地の獲得と拡張への必死の執着、天皇崇拝に結びついた宗教的狂信、軍国主義、そしてついには第二次世界大戦での敗戦が、日本の肉体と魂を根底から揺さぶったのである。
 
@@ -221,12 +156,12 @@
 \markboth{第1章　松岡洋右}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第1章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 松岡洋右}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第1章 }\par\vspace{5pt}
+{\LARGE 松岡洋右}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 9–13 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,9}東京の南西に位置する活気あふれる大都市・大阪は、第二次世界大戦が始まった頃には世界有数の大都市の一つに数えられていた。しかし、そこにひしめく何百万もの勤勉な市民たちは、世界で何が起きているのか、またすでに血に染まりつつあったこの複雑なパズルの中で祖国日本がいかなる位置を占めているのかを、ほとんど理解できずにいた。
 
@@ -290,17 +225,20 @@
 
 \fnbox{原注1：本書執筆の調査のため日本に滞在した際、淡路島・福良自由メソヂスト教会の牧師である島田和人博士の厚意により、これらの新聞記事の数々を翻訳していただく栄誉に浴した。—— GW}
 \clearpage
+\begingroup
+\setstretch{1.17}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{第2章　飽くなき野心}
 \markboth{第2章　飽くなき野心}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第2章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 飽くなき野心}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第2章 }\par\vspace{5pt}
+{\LARGE 飽くなき野心}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 14–18 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,14}1492年、二つの広大な大陸を擁し、ほぼ両極にまで連なる未知の半球が発見されたという世界を揺るがす出来事ののち、ヨーロッパ全土は征服の計画に沸き立った。やがて新世界は、ヨーロッパと極東の裏側とも思われた地との間に横たわっていることが明らかになった。底知れぬ大瀑布やそれ以上の破滅へと落ち込む未知の海への古来の恐怖は、永久に払拭された。アジアと南北アメリカは征服の標的となったのである。
 
@@ -346,17 +284,19 @@
 日本にいた間、貞吉はキリスト教に向かって外に現れる動きを一切見せなかった。大阪滞在中に彼が採り入れたのは、
 
 \clearpage
+\endgroup
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{第3章　新世界——新しいいのち}
 \markboth{第3章　新世界——新しいいのち}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第3章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 新世界——新しいいのち}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第3章 }\par\vspace{5pt}
+{\LARGE 新世界——新しいいのち}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 19–23 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,19}「人間がすべてである」という友人の説であった。この哲学は彼をかつての仏教の教えから遠ざける傾きはあったものの、キリストの十字架へと導くことは決してできなかった。また、霊的にも何ら助けとはならなかった。心の空虚さに対して少しの慰めも見いだせなかったからである。その理由を理解できなかった彼は、心の満たしを得るに足る世俗的成功の段階にまだ達していないのだと考え、さらなる高みへと自らを駆り立てた。そしてついに、アメリカへ渡る決心を固めたのである。
 
@@ -424,12 +364,12 @@
 \markboth{第4章　新たな歩みと適応}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第4章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 新たな歩みと適応}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第4章 }\par\vspace{5pt}
+{\LARGE 新たな歩みと適応}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 24–29 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,24}見る夢におびえ、ついに正気を失うのではないかと本気で恐れるほどになった。
 
@@ -499,12 +439,12 @@
 \markboth{第5章　日本への宣教師}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第5章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 日本への宣教師}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第5章 }\par\vspace{5pt}
+{\LARGE 日本への宣教師}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 30–34 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,30}のちに、使徒行伝十六章三十一節の「主イエス・キリストを信じなさい。そうすれば、あなたもあなたの家族も救われます」という約束は、自分の約束ともなったのだと語った。なぜなら、\textit{彼もまた信じる者となったからである}。
 
@@ -564,12 +504,12 @@
 \markboth{第6章　変わりゆく国}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第6章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 変わりゆく国}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第6章 }\par\vspace{5pt}
+{\LARGE 変わりゆく国}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 35–40 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,35}洗礼を受けた。
 
@@ -644,12 +584,12 @@
 \markboth{第7章　忠実なる自由メソヂスト}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第7章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 忠実なる自由メソヂスト}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第7章 }\par\vspace{5pt}
+{\LARGE 忠実なる自由メソヂスト}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 41–52 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,41}河辺氏が最近開いた集会で明確に回心した。彼はあまりにも真剣であったため直ちに洗礼を求め、それに応じて同じ晩の十一時に川で洗礼を受けた。この新たな経験に対する彼の喜びは計り知れないほどである。
 
@@ -726,12 +666,12 @@
 \markboth{第8章　大阪}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第8章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 大阪}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第8章 }\par\vspace{5pt}
+{\LARGE 大阪}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 53–57 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,53}福良の教会を信頼できる人々の手に委ね、河辺兄弟は――パウロが示した範に倣って――新たな伝道地へと歩みを進めた。こうして1903年の早春、彼が大阪の地で伝道する姿が見られることになる。
 
@@ -777,12 +717,12 @@
 \markboth{第9章　「嵐の三十年代」}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第9章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 「嵐の三十年代」}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第9章 }\par\vspace{5pt}
+{\LARGE 「嵐の三十年代」}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 58–62 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,58}この働きを助けるために宣教師たちを派遣し続けていた。日本自由メソヂスト教会第1回年会（1923年）の集合写真には、リリアン・ピケンズ、ガートルード・エイラード、ミニー・K・ヘスラー、H・H・ワグナー牧師夫妻、ロイ・ミリカン牧師夫妻、そしてW・B・オルムステッド牧師夫妻の姿が収められている。オルムステッド氏は当時、教会の総伝道主事であった。
 
@@ -835,17 +775,20 @@
 1903年　W・F・マシューソン牧師夫妻
 
 \clearpage
+\begingroup
+\setstretch{1.17}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{第10章　戦時下の日々}
 \markboth{第10章　戦時下の日々}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第10章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 戦時下の日々}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第10章 }\par\vspace{5pt}
+{\LARGE 戦時下の日々}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 63–69 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,63}1906年　シャーマン・E・クーパー牧師夫妻
 
@@ -942,17 +885,19 @@
 この結びの言葉は、不思議にも深く預言的なものであった。
 
 \clearpage
+\endgroup
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{第11章　栄冠の日}
 \markboth{第11章　栄冠の日}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 第11章 ――}\par\vspace{4pt}
-{\LARGE\bfseries 栄冠の日}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{第11章 }\par\vspace{5pt}
+{\LARGE 栄冠の日}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 70–75 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,70}戦争が終わったとき、河辺兄弟はすでに八十一歳に達していたが、主が彼を天の故郷へと召し給うまでには、なお九年の素晴らしい歳月が与えられていた。彼は説教を続けた。その高齢、柔和な霊、明晰な知力、そして頑健な身体は、彼の説く言葉に力を与え、その証しに強さを添えた。こうして彼は、オリヴァー・ウェンデル・ホームズの詩『素晴らしい一頭立て馬車（\textit{Wonderful One-Hoss Shay}）』さながらに——どの部分も均等に丈夫であったように——老齢がついに避けがたい定めを告げるその日まで生き抜くことになったのである。
 
@@ -996,13 +941,13 @@
 \markboth{付録A　日本を理解する}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 付録A ――}\par\vspace{4pt}
-{\LARGE\bfseries 日本を理解する}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{付録A }\par\vspace{5pt}
+{\LARGE 日本を理解する}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}K・ラヴァーン・スナイダー 著}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 76–87 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,76}誰が日本を理解できるだろうか。ある国を地理的特徴や経済発展の観点から理解し描写することは、比較的たやすい仕事である。しかし国の本質とは、その歴史、文化、アイデンティティの意識、責任感、そして運命を背負う人々そのものにある。
 
@@ -1101,13 +1046,13 @@ II. 歴史への畏敬
 \markboth{付録B　日本の諸宗教}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 付録B ――}\par\vspace{4pt}
-{\LARGE\bfseries 日本の諸宗教}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{付録B }\par\vspace{5pt}
+{\LARGE 日本の諸宗教}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}ルース・マイランダー 著}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 88–91 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,88}日本人は非常に宗教心の篤い国民であり、礼拝の象徴は至るところに見いだされる。主要な宗教は神道と仏教である。「神々の道」を意味する神道は、日本の原始宗教、すなわち固有の宗教である。神道には愛国心と祖先崇拝を除いて道徳的な教えはない。来世における賞罰の理論もなく、理性にも感情にも訴えかけるところがない。
 
@@ -1139,13 +1084,13 @@ II. 歴史への畏敬
 \markboth{付録C　自由メソヂストと日本基督教団}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― 付録C ――}\par\vspace{4pt}
-{\LARGE\bfseries 自由メソヂストと日本基督教団}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{付録C }\par\vspace{5pt}
+{\LARGE 自由メソヂストと日本基督教団}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}バイロン・S・ラムソン 著}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}原書 92–96 頁}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,92}一九五二年の年次総会において、日本自由メソヂスト教会年会は、日本基督教団（教団）からの離脱を議決した。以下は、その歴史的決定の背後にある経緯である。
 
@@ -1196,10 +1141,10 @@ II. 歴史への畏敬
 \markboth{裏表紙・著者紹介}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\LARGE\bfseries 裏表紙・著者紹介}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
-\end{center}\vspace{8pt}
+\begin{flushleft}
+{\LARGE 裏表紙・著者紹介}\par\vspace{6pt}
+\sectionrule\par
+\end{flushleft}\vspace{6pt}
 
 \noindent\fcolorbox{kawabegold}{kawabepaper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\vspace{2mm}
 本書は、名声と富を求めて一八八五年に渡米した河辺貞吉の歩みを描く。彼は成功を収めるが、心の空虚は満たされなかった。裕福な友人の息子の死をめぐる出来事を通じて、富は内面の幸福をもたらさないことを悟る。河辺はキリストを見いだし、同胞に福音を伝えたいという燃えるような願いを胸に帰国する。圧倒的な困難に直面しながらも、神への大いなる信仰をもって、河辺は日本の自由メソヂスト運動を切り拓き、とりわけ大阪においては、のちの大阪キリスト教短期大学（大阪クリスチャン・カレッジ）となる学校を創設したのである。

@@ -14,3 +14,22 @@ h1,h2,h3,h4{font-family:var(--heading);line-height:1.16;text-wrap:balance}.book{
 .edition-links li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .edition-links a { font-weight: 650; }
 .reader-portrait { display: block; width: min(100%, 19rem); height: auto; margin: .65rem auto; }
+
+/* The two transcribed books use a narrower measure for continuous reading. */
+.book-edition .book main {
+  --heading: Baskerville, "Palatino Linotype", Palatino, "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font: 1.2rem/1.66 var(--heading);
+}
+html[lang="ja"] .book-edition .book main {
+  --heading: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  font-size: 1.075rem;
+  line-height: 1.95;
+}
+.book-edition .book main > :where(p, blockquote, figure, h1, h2, h3, h4, div) {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.book-edition .book main > p { margin-block: .8em; }
+.book-edition .book main > h2 { line-height: 1.22; }
+.book-edition .reader-intro .eyebrow { font-family: system-ui, sans-serif; }
+.book-edition .book figcaption { font-size: .9em; margin-top: .5em; }

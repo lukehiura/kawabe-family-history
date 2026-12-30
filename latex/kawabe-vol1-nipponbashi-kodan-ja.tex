@@ -1,47 +1,10 @@
 % !TEX program = xelatex
 % Compile with: tectonic -o .. kawabe-vol1-nipponbashi-kodan-ja.tex
-\documentclass[10pt,a5paper,oneside,openany]{book}
+\documentclass[11pt,a5paper,oneside,openany]{book}
 
-\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,headheight=14pt,headsep=7mm,footskip=10mm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\usepackage{graphicx}
-\setmainfont{Georgia}
-\setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}
-\setCJKsansfont[BoldFont={Hiragino Kaku Gothic ProN W6}]{Hiragino Kaku Gothic ProN W3}
-\newfontfamily\jpfont{Hiragino Mincho ProN W3}
-\setCJKfamilyfont{fallback}{Arial Unicode MS}
+\usepackage{kawabe-book}
 \XeTeXlinebreaklocale "ja"
-\XeTeXlinebreakskip=0pt plus 1pt
-\xeCJKsetcharclass{"2010}{"2027}{0}
-\usepackage{xcolor}
-\definecolor{kawabeink}{HTML}{1B2B2A}
-\definecolor{kawabemuted}{HTML}{5A6B69}
-\definecolor{kawabeaccent}{HTML}{1F534C}
-\definecolor{kawabegold}{HTML}{9E7B43}
-\definecolor{kawabeframe}{HTML}{D3DCD6}
-\definecolor{kawabepaper}{HTML}{F6F4EC}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{setspace}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage[unicode,colorlinks=true,linkcolor=kawabeink,urlcolor=kawabeaccent,citecolor=kawabeaccent]{hyperref}
-\urlstyle{same}
-\usepackage{bookmark}
-\color{kawabeink}
-\emergencystretch=2em
-\widowpenalty=10000
-\clubpenalty=10000
 
-% Compact, dignified TOC with dotted leaders (standard LaTeX \@dottedtocline)
-\makeatletter
-\renewcommand*\@pnumwidth{2em}
-\renewcommand*\@tocrmarg{3em}
-\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{2.2em}}
-\makeatother
-
-\newcommand{\pnum}[1]{{\scriptsize\color{kawabemuted}\,[#1]\,}}
 \newcommand{\ornament}{%
   \par\medskip\centering{\color{kawabegold}\rule{14mm}{0.5pt}\hspace{3mm}\raisebox{-0.2ex}{\small$\diamond$}\hspace{3mm}\rule{14mm}{0.5pt}}\par\medskip
 }
@@ -51,36 +14,23 @@
   pdfauthor={河邊貞吉},
   pdfsubject={昭和九年刊『河邊貞吉説教集 第一巻 日本橋講壇』電子翻刻版・全321頁原本照合済}
 }
-\setstretch{1.36}
+\setstretch{1.20}
 \setlength{\parindent}{1em}
-\setlength{\parskip}{0.22em}
+\setlength{\parskip}{0.10em}
 
 \renewcommand{\contentsname}{目　次}
 \renewcommand{\chaptername}{}
 \renewcommand{\thechapter}{\arabic{chapter}}
 
 \titleformat{\chapter}[display]
-  {\normalfont\centering\color{kawabeink}}
-  {\small\color{kawabegold}―― 第\thechapter 講 ――}
+  {\normalfont\raggedright\color{kawabeink}}
+  {\sectionlabel{第\thechapter 講}}
   {0.45em}
-  {\LARGE\bfseries}
-  [\vspace{0.55em}{\color{kawabeaccent}\rule{26mm}{0.7pt}}]
-\titlespacing*{\chapter}{0pt}{4pt}{16pt}
+  {\LARGE}
+  [\vspace{0.55em}\sectionrule]
+\titlespacing*{\chapter}{0pt}{5pt}{12pt}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{kawabemuted}\leftmark}
-\fancyhead[R]{\footnotesize\color{kawabemuted}河邊貞吉説教集 第一巻　日本橋講壇}
-\fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{kawabeframe}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-
-\fancypagestyle{plain}{
-  \fancyhf{}
-  \fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-}
+\bookrunning{河邊貞吉説教集 第一巻　日本橋講壇}
 
 \newcommand{\gapbox}[4]{%
   \par\medskip\noindent\fcolorbox{kawabegold}{kawabepaper}{%
@@ -95,40 +45,28 @@
 \begin{document}
 \frontmatter
 
-% --- Heirloom Framed Title Page ---
-\begin{titlepage}
-\thispagestyle{empty}
-\centering
-\fboxsep=6mm\fboxrule=1.2pt
-\noindent\fcolorbox{kawabeaccent}{white}{%
-  \fboxsep=7mm\fboxrule=0.45pt
-  \fcolorbox{kawabegold}{white}{%
-    \begin{minipage}[c][138mm][c]{\dimexpr\textwidth-29mm\relax}
-      \centering
-      {\small\color{kawabeaccent}河辺家歴史資料アーカイブ・電子翻刻版\par}
-      \vspace{12mm}
-      {\Huge\bfseries 河邊貞吉説教集\par}
-      \vspace{5mm}
-      {\Large\color{kawabemuted}第　一　巻\par}
-      \vspace{10mm}
-      {\Huge\bfseries 日本橋講壇\par}
-      \vspace{8mm}
-      {\color{kawabegold}\rule{34mm}{0.8pt}\par}
-      \vspace{10mm}
-      {\Large 河邊 貞吉　著\par}
-      \vspace{4mm}
-      {\normalsize\color{kawabemuted}昭和九年（一九三四年）五月三十一日刊\par}
-      \vfill
-      {\small\color{kawabeaccent}\textbf{電子翻刻版・原本照合済}\par}
-      \vspace{2mm}
-      {\footnotesize\color{kawabemuted}全三十講・原本写真三二一頁照合完了\par}
-      \vspace{3mm}
-      {\scriptsize\color{kawabemuted}Kawabe Family History Digital Archive\\
-      \href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
-    \end{minipage}%
-  }%
-}
-\end{titlepage}
+\begin{booktitle}
+{\small\sffamily\color{kawabeaccent}河辺家歴史資料アーカイブ・電子翻刻版\par}
+\vspace{14mm}
+{\Large 河邊貞吉説教集\par}
+\vspace{5mm}
+{\Large\color{kawabemuted}第　一　巻\par}
+\vspace{10mm}
+{\fontsize{34}{40}\selectfont 日本橋講壇\par}
+\vspace{8mm}
+\sectionrule\par
+\vspace{10mm}
+{\Large 河邊 貞吉　著\par}
+\vspace{4mm}
+{\normalsize\color{kawabemuted}昭和九年（一九三四年）五月三十一日刊\par}
+\vspace{8mm}
+{\small\sffamily\color{kawabeaccent}\textbf{電子翻刻版・原本照合済}\par}
+\vspace{2mm}
+{\footnotesize\color{kawabemuted}全三十講・原本写真三二一頁照合完了\par}
+\vspace{3mm}
+{\scriptsize\color{kawabemuted}Kawabe Family History Digital Archive\\
+\href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
+\end{booktitle}
 
 % --- Frontispiece Archival Portrait ---
 \clearpage
@@ -172,7 +110,7 @@ AIを用いた照合・校正であり、専門家による校訂本ではない
   \end{minipage}%
 }
 
-\tableofcontents
+\bookcontents
 
 \chapter*{巻頭聖句}
 \addcontentsline{toc}{chapter}{巻頭聖句}
@@ -667,6 +605,9 @@ IV、ユダ
 宜しく聖靈に充さるべし。
 
 
+\clearpage
+\begingroup
+\setstretch{1.17}
 \chapter{ホーム}
 \noindent{\scriptsize\color{kawabemuted}原本 78〜90 頁}\par\medskip
 『妻たる者よ、主に服ふごとく己の夫に服へ、キリストは自ら體の救主にして敎會の首なるごとく、夫は妻の首なればなり。敎會のキリストに服ふごとく、妻も凡てのこと夫に服へ。夫たる者よ、キリストの敎會を愛し、之がために己を捨て給ひしごとく、汝らも妻を愛せよ。キリストの己を捨て給ひしは、水の洗をもて言によりて敎會を潔め、これを聖なる者として、汚點なく皺なく、凡て斯のごとき類なく、潔き瑕なき尊き敎會を、おのれの前に建てん爲なり。斯のごとく、夫はその妻を己の體のごとく愛すべし、妻を愛するは己を愛するなり。己の身を憎む者は曾てあることなし皆これを育て養ふ。キリストの敎會に於けるも亦かくの如し。(弗五〇二十二-六〇九)
@@ -780,6 +721,8 @@ IV、ユダ
 斯くの如くにして成れるホームは、世の富も、譽も、如何なる波風もこれを覆がへす事が出來ず、永遠にたゞ頌讃の歌聲のみ、限りなく高く擧るであらう。死の河浪が寄せ來るともこれを打越えて、神の祝福は地上のスヰートホームより、天のホームに移さるゝまで、常に、永久に續けらるゝであらう。
 
 
+\clearpage
+\endgroup
 \chapter{最大の賜物（クリスマスに就て）}
 \noindent{\scriptsize\color{kawabemuted}原本 91〜98 頁}\par\medskip
 『ひとりの嬰兒われらのために生れたり。我等はひとり子を與へられたり』(賽九〇六)
@@ -1302,6 +1245,9 @@ B、アブラハムも亦膝で歩んだ人である。(創十八〇廿二を見
 ずつと以前の事ではあるが、或時私は信州の集會へ行つたことがある。その途中人力車に乘つた。私はいつものように車上からぼち々車夫に福音を話しかけた。『俥屋さん、お前さんは耶蘇の話を聽いた事があるかネ』とこんな所から個人傳道の絲口を引きだそうとした、然るに此の俥屋は汗を拭きながら元氣のいゝ聲で『えゝ旦那さん耶蘇敎はいゝ敎ですな、信仰するならヤソに限りますな』私は思ひがけぬ此んな佛敎に固まつた深い因襲と傳統に囚はれた土地\pnum{p.\,164}キリスト敎の賛成者を一人見出して不思議に感じ又云ひ知れぬ感謝に溢れた。よつて私は疊かけて訊ねた『それではお前さんどこかでキリスト教の講演でも聽いたですか』と、彼は言ふことに『いゝえ、どこでも聽いたことはありませんがな』『それじやお前さんどうしてヤソ敎がよいといふ事を知つて居るのですか』と再び問ふた、すると彼は曰く『耶蘇の話は聽きませんがいつも見て居ますよ』と威勢のよい聲で答へる、私は更に解せない彼の言葉に益々好奇心が煽られる『ヤソを見て居るとは一体それや、どうしたんですか』『へゝ旦那この町に大きな生絲問屋がありましてね、其家の若主人が熱心なヤソ信者なんですが、それりや立派なお方です店員から下女下男に至るまで皆若旦那には感心して居ますがね、又近所の人々もあの方には全く敬服して居ますよ』と語つた、私は此の話を聽いて思はず『占めた』と車上で小躍りする程うれしかつた、今晩は彼の兄弟の宅で集會を持つのであるが、彼が既に活ける證を立てゝ呉れて居るのを聞いて感謝せずに居られなかつた、果せる哉其夜の集會に來た人は七十人計りであ\pnum{p.\,165}つて、決心した人は五十余名もあつた。田舍に珍らしい榮光ある集會であるが、之は彼がよき證を立てゝ居る何によりの證據である。元より彼も初めからそんな立派な信者ではなかつた。惱み拔いた揚句、第二の惠を受けねばならんことを痛感して、永らく潔めを求めて居たが、九州聖會のある事を知つて、彼は飢え渇いて遙々九州にまで來會し、聖靈によつて深刻な罪の悔改めをなし、全き潔めに入り、其後迫害多く無理解な北國に在つてその生涯を通して主を證して來たのであつた、我々は現在の自分の信仰生活を反省しなくてはならぬ。これで十分であらうか。接するほどの人に善き證を立てゝゐるであらうか。第一の惠で腰を下してはゐないか。我々は現在のまゝで滿足が出來ない、第二の惠を求めよう。そして大いに惠まれ、善き證をたて使徒行傳に一頁を書き加へやうではないか。
 
 
+\clearpage
+\begingroup
+\setstretch{1.17}
 \chapter{徹底的の救}
 \noindent{\scriptsize\color{kawabemuted}原本 166〜180 頁}\par\medskip
 『聖書』詩五一篇、來七〇十六、廿五-廿八
@@ -1361,6 +1307,8 @@ II 全き潔めに於て確實徹底せり
 さらば兄弟姉妹よ最後に今朝の聖言を更に玩味靈讀せよ『彼は己に頼りて神にきたる者の爲に執成をなさんとて常に生くれば之を全く救ふことを得給ふなり』
 
 
+\clearpage
+\endgroup
 \chapter{聖靈を受けしや？}
 \noindent{\scriptsize\color{kawabemuted}原本 181〜194 頁}\par\medskip
 使徒行傳十九〇二
@@ -2251,6 +2199,9 @@ Y姉の如きは、一度救ひを得たのであつたが、何時しか世と�
 斯くて個人として團体として自給獨立すれば、聖名は我教會の内外に崇められる。益々救靈に勵み、再臨の主を待望み、之を速やかならしめよ。
 
 
+\clearpage
+\begingroup
+\setstretch{1.17}
 \chapter{聖靈を受けよ}
 \noindent{\scriptsize\color{kawabemuted}原本 312〜331 頁}\par\medskip
 聖靈を受けよ（第十一回年會説教）
@@ -2304,6 +2255,8 @@ moved with compassion 斷膓の思ひをなさつた心、愛の火の燃えて�
 聖靈が見える時、神の聖名が崇められ、キリストが高められる。私は今朝、多くの人々の氣に障る樣な事も云つた樣であるが、私はフリーメソヂストを思ふが故に、神の御名の崇めらるゝ事を思ふが故に、敢て苦言を呈したのである。乞ふ許されよ、そして『聖靈を受けよ』との聖言を心に銘じて、其の如くせられん事を衷心から希望するものである。
 
 
+\clearpage
+\endgroup
 \backmatter
 \chapter*{巻頭写真資料（説明文）}
 \addcontentsline{toc}{chapter}{巻頭写真資料（説明文）}
@@ -2339,7 +2292,7 @@ moved with compassion 斷膓の思ひをなさつた心、愛の火の燃えて�
 \addcontentsline{toc}{chapter}{原本写真対照表}
 \markboth{原本写真対照表}{}
 \footnotesize
-\begin{longtable}{@{}r l r l@{}}
+\begin{longtable}{@{}r p{0.44\linewidth} r l@{}}
 \toprule
 講 & 説教題 & 原本頁 & 収録写真範囲 \\
 \midrule

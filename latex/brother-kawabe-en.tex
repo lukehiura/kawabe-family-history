@@ -1,43 +1,9 @@
 % !TEX program = xelatex
 % Compile with: tectonic -o .. brother-kawabe-en.tex
-\documentclass[10pt,a5paper,oneside,openany]{book}
+\documentclass[11pt,a5paper,oneside,openany]{book}
 
-\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,headheight=14pt,headsep=7mm,footskip=10mm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\usepackage{graphicx}
-\setmainfont{Georgia}
-\setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}
-\setCJKsansfont[BoldFont={Hiragino Kaku Gothic ProN W6}]{Hiragino Kaku Gothic ProN W3}
-\newfontfamily\jpfont{Hiragino Mincho ProN W3}
-\setCJKfamilyfont{fallback}{Arial Unicode MS}
-\XeTeXlinebreaklocale "ja"
-\XeTeXlinebreakskip=0pt plus 1pt
-\xeCJKsetcharclass{"2010}{"2027}{0}
-\usepackage{xcolor}
-\definecolor{kawabeink}{HTML}{1B2B2A}
-\definecolor{kawabemuted}{HTML}{5A6B69}
-\definecolor{kawabeaccent}{HTML}{1F534C}
-\definecolor{kawabegold}{HTML}{9E7B43}
-\definecolor{kawabeframe}{HTML}{D3DCD6}
-\definecolor{kawabepaper}{HTML}{F6F4EC}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{setspace}
-\usepackage{booktabs}
-\usepackage[unicode,colorlinks=true,linkcolor=kawabeink,urlcolor=kawabeaccent,citecolor=kawabeaccent]{hyperref}
-\urlstyle{same}
-\usepackage{bookmark}
-\color{kawabeink}
-\emergencystretch=2em
-\widowpenalty=10000
-\clubpenalty=10000
+\usepackage{kawabe-book}
 
-\makeatletter
-\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{2.2em}}
-\makeatother
-
-\newcommand{\pnum}[1]{{\scriptsize\color{kawabemuted}\,[#1]\,}}
 \newcommand{\fnbox}[1]{%
   \par\smallskip\noindent\fcolorbox{kawabeframe}{kawabepaper}{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
@@ -45,72 +11,40 @@
     \end{minipage}%
   }\par\smallskip
 }
-\newcommand{\platefigure}[3]{%
-  \par\medskip\begin{center}
-  \fboxsep=2mm\fboxrule=0.45pt
-  \fcolorbox{kawabegold}{kawabepaper}{%
-    \includegraphics[width=0.78\textwidth,height=0.58\textheight,keepaspectratio]{#1}%
-  }
-  \par\vspace{2.5mm}
-  \begin{minipage}{0.88\textwidth}\centering\footnotesize\color{kawabemuted}
-  \textbf{\color{kawabeaccent}#2}\par\smallskip #3
-  \end{minipage}
-  \end{center}\par\medskip
-}
-
 \hypersetup{
   pdftitle={Brother Kawabe — Complete Archival Edition},
   pdfauthor={Glen Williamson},
   pdfsubject={Complete archival LaTeX edition of Brother Kawabe by Glen Williamson (Light and Life Press)}
 }
-\setstretch{1.24}
+\setstretch{1.17}
 \setlength{\parindent}{1.2em}
-\setlength{\parskip}{0.2em}
+\setlength{\parskip}{0.10em}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{kawabemuted}\leftmark}
-\fancyhead[R]{\footnotesize\color{kawabemuted}Brother Kawabe · Glen Williamson}
-\fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{kawabeframe}\leaders\hrule height \headrulewidth\hfill}}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{kawabemuted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\bookrunning{Brother Kawabe · Glen Williamson}
 
 \begin{document}
 \frontmatter
 
-% --- Heirloom Framed Title Page ---
-\begin{titlepage}
-\thispagestyle{empty}
-\centering
-\fboxsep=6mm\fboxrule=1.2pt
-\noindent\fcolorbox{kawabeaccent}{white}{%
-  \fboxsep=7mm\fboxrule=0.45pt
-  \fcolorbox{kawabegold}{white}{%
-    \begin{minipage}[c][138mm][c]{\dimexpr\textwidth-29mm\relax}
-      \centering
-      {\small\scshape\color{kawabeaccent}Kawabe Family History Digital Archive\par}
-      \vspace{12mm}
-      {\Huge\bfseries Brother Kawabe\par}
-      \vspace{5mm}
-      {\large 河辺貞吉伝\par}
-      \vspace{8mm}
-      {\color{kawabegold}\rule{34mm}{0.8pt}\par}
-      \vspace{9mm}
-      {\Large by Glen Williamson\par}
-      \vspace{5mm}
-      {\footnotesize\color{kawabemuted}Introduction by Bishop Elmer E. Parsons\\
-      Appendixes by K. Lavern Snider, Ruth Mylander, and Byron S. Lamson\par}
-      \vfill
-      {\small\color{kawabeaccent}\textbf{Complete Archival Text Edition}\par}
-      \vspace{2mm}
-      {\footnotesize\color{kawabemuted}Originally published by Light and Life Press, Winona Lake, Indiana\par}
-      \vspace{3mm}
-      {\scriptsize\color{kawabemuted}Typeset in LaTeX · \href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
-    \end{minipage}%
-  }%
-}
-\end{titlepage}
+\begin{booktitle}
+{\small\sffamily\color{kawabeaccent}Kawabe Family History Digital Archive\par}
+\vspace{14mm}
+{\fontsize{34}{40}\selectfont Brother Kawabe\par}
+\vspace{5mm}
+{\large 河辺貞吉伝\par}
+\vspace{8mm}
+\sectionrule\par
+\vspace{9mm}
+{\Large by Glen Williamson\par}
+\vspace{5mm}
+{\footnotesize\color{kawabemuted}Introduction by Bishop Elmer E. Parsons\\
+Appendixes by K. Lavern Snider, Ruth Mylander, and Byron S. Lamson\par}
+\vspace{8mm}
+{\small\sffamily\color{kawabeaccent}\textbf{Complete Archival Text Edition}\par}
+\vspace{2mm}
+{\footnotesize\color{kawabemuted}Originally published by Light and Life Press, Winona Lake, Indiana\par}
+\vspace{3mm}
+{\scriptsize\color{kawabemuted}\href{https://lukehiura.github.io/kawabe-family-history/}{lukehiura.github.io/kawabe-family-history}\par}
+\end{booktitle}
 
 % --- Cover & 1921 Portrait ---
 \clearpage
@@ -165,7 +99,7 @@
 \end{center}
 
 \clearpage
-\tableofcontents
+\bookcontents
 \mainmatter
 \clearpage
 \phantomsection
@@ -173,12 +107,12 @@
 \markboth{Introduction}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\LARGE\bfseries Introduction}\par\vspace{6pt}
+\begin{flushleft}
+{\LARGE Introduction}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}by Bishop Elmer E. Parsons}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,7–8}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,7}Teikichi Kawabe was a great Christian. He lived a long, fruitful, and steadfast life. Born in feudal Japan, his life covered an era of upheaval and radical change. Like a series of earthquakes, his country suffered the shocks of moving from a medieval society into the modern world. The Industrial Revolution, a late desperate grasp at colonial acquisition and expansion, the religious fanaticism associated with worship of the Emperor, militarism, and finally the defeat in World War II shook the body and soul of Japan.
 
@@ -200,12 +134,12 @@ I commend this book to its readers. May your life be touched by the life story o
 \markboth{Chapter 1: Yosuke Matsuoka}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 1 ――}\par\vspace{4pt}
-{\LARGE\bfseries Yosuke Matsuoka}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 1 }\par\vspace{5pt}
+{\LARGE Yosuke Matsuoka}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,9–13}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,9}Osaka, a bustling metropolis south and west of Tokyo, was numbered among the larger cities of the globe when World War II got underway. Its teeming millions of hard-working people, however, could hardly comprehend what was taking place in the world or just where their native Japan fit into the complicated puzzle, which was already spattered with blood.
 
@@ -233,11 +167,11 @@ Matsuoka's speech was an oratorical triumph in which he extolled the grievances 
 
 When the meeting was over, the little missionary, whose name was Teikichi Kawabe, made his way to the hotel where Matsuoka was staying. He waited in the lobby until exactly midnight, showed the note to the clerk, and was ushered at once to the dignitary's elaborate suite, according to the written instructions.
 
-The meeting of the two friends was a happy one. "My days are so full," the great one explained, "I knew I could not get to Awaji Island to see you. I am so glad you came here tonight. I need your counsel and your prayers.”
+The meeting of the two friends was a happy one. "My days are so full," the great one explained, "I knew I could not get to Awaji Island to see you. I am so glad you came here tonight. I need your counsel and your prayers.''
 
-\pnum{p.\,11}“I can only pray that God’s will be done,” the missionary responded softly.
+\pnum{p.\,11}``I can only pray that God's will be done,'' the missionary responded softly.
 
-“Yes, I know,” agreed the statesman. “What we are about to do you cannot possibly understand. Only believe me that we are doing the best we know for our land and our people.”
+``Yes, I know,'' agreed the statesman. ``What we are about to do you cannot possibly understand. Only believe me that we are doing the best we know for our land and our people.''
 
 The strange friendship between the two men had begun many years before in America where Matsuoka received his education. He was graduated at an early age from the University of Oregon School of Law. As a boy in Japan, he was unusually brilliant, aggressive, and so headstrong that by the time he reached the age of thirteen, the generation gap was great. To ease the strain at home, his parents arranged for the boy to accompany an uncle to the United States. By the time the ship dropped anchor in America, however, the distracted relative, unable to manage the mischievous, self-centered youngster, turned him ashore to find for himself how cruel the world can be to one who thinks he knows all the answers.
 
@@ -247,11 +181,11 @@ Later Mr. Kawabe accepted an offer by the Free Methodist Church to evangelize an
 
 Much later, when Matsuoka returned to Japan, he made his way at once to Awaji Island to visit his old friend Kawabe. It was then he told of his desire to enter the diplomatic service of Japan. With proper respect for age and experience, he asked the missionary to advise him and to remember him in prayer.
 
-\pnum{p.\,12}“If that is your calling,” the good man answered, “I know of no reason why you should not pursue it. But you must receive a Japanese education. Your American training will be most helpful as a diplomat, but it alone is not sufficient to prepare you for service to our country.”
+\pnum{p.\,12}``If that is your calling,'' the good man answered, ``I know of no reason why you should not pursue it. But you must receive a Japanese education. Your American training will be most helpful as a diplomat, but it alone is not sufficient to prepare you for service to our country.''
 
-Matsuoka saw the wisdom of this advice and enrolled in a Japanese school. He soon won his way into the diplomatic corps. His rise to fame and fortune was swift. In addition to the governmental posts he held, he eventually became president of the South Manchurian Railroad, and in 1940 he was named Minister of Foreign Affairs in Prince Konoye’s cabinet. Later he was relieved of this position, but there is little doubt that he was involved in the planning of the infamous attack on Pearl Harbor.
+Matsuoka saw the wisdom of this advice and enrolled in a Japanese school. He soon won his way into the diplomatic corps. His rise to fame and fortune was swift. In addition to the governmental posts he held, he eventually became president of the South Manchurian Railroad, and in 1940 he was named Minister of Foreign Affairs in Prince Konoye's cabinet. Later he was relieved of this position, but there is little doubt that he was involved in the planning of the infamous attack on Pearl Harbor.
 
-It is difficult, of course, to conceive of his being a practicing Christian through his years in national leadership. Late in life, he made the following statement: “While I am a Christian, I am a Matsuoka Christian. I don’t believe a lot of things that they have attached to the regular sects in America and Europe.”
+It is difficult, of course, to conceive of his being a practicing Christian through his years in national leadership. Late in life, he made the following statement: ``While I am a Christian, I am a Matsuoka Christian. I don't believe a lot of things that they have attached to the regular sects in America and Europe.''
 
 These words are altogether too revealing. But there is no disputing the fact that, while he apparently discounted much of his earlier training, his faith in the integrity and prayers of the one who led him to the Lord more than forty years before never wavered even to the day of his death. He continued his hurried visits to Awaji Island for prayer and counsel in the busiest days of his political career.
 
@@ -261,7 +195,7 @@ The news media made much of those visits and published in glaring headlines that
 
 Teikichi Kawabe spent long hours in prayer entreating the God of heaven to bring order out of chaos, to bring glory to His name, and above all to bring revival to Japan. Then came an announcement that was almost more than the tenderhearted minister could bear. Tojo, along with seven other war criminals, was under indictment, and it was a foregone conclusion that they would face death at the close of their trials. Among the names released was Yosuke Matsuoka!
 
-Again the little missionary groaned at the feet of his Master: “Do not allow my friend — mistaken as he must have been — to suffer the horror and disgrace of death upon the gallows. Deliver him!” he cried in anguish, until his own strength was almost gone.
+Again the little missionary groaned at the feet of his Master: ``Do not allow my friend — mistaken as he must have been — to suffer the horror and disgrace of death upon the gallows. Deliver him!'' he cried in anguish, until his own strength was almost gone.
 
 God still works in mysterious ways. . . . During the trial, June 27, 1946, Yosuke Matsuoka died of natural causes in his cell at the age of sixty-six. Seven years later, Mr. Kawabe slipped away to heaven.
 
@@ -274,16 +208,16 @@ The remaining chapters of this book give a running account of the nearly unbelie
 \markboth{Chapter 2: Restless Ambition}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 2 ――}\par\vspace{4pt}
-{\LARGE\bfseries Restless Ambition}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 2 }\par\vspace{5pt}
+{\LARGE Restless Ambition}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,14–18}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,14}Following the earthshaking discovery in 1492 of an unknown hemisphere that embraced two great continents and reached nearly from pole to pole, all Europe began to buzz with plans for conquest. It was understood soon that the New World separated Europe from what must have seemed to be the backside of the Far East. The ancient fear of unchartered seas ending in bottomless cataracts or worse was forever abolished. Asia and the Americas became targets to conquer.
 
-Tiny vessels, depending solely on wind, muscle, and good fortune to keep them on their ways, rode the swells of the Atlantic and Pacific waters for centuries before the first steamship made its appearance. Adventure, gold, and power were the principal motivations of the reckless seamen who defied the elements in their passion for conquest. Now and then, though, dedicated missionaries were discovered riding along, determined also to conquer, to “Go . . . into all the world and preach the gospel to every creature.”
+Tiny vessels, depending solely on wind, muscle, and good fortune to keep them on their ways, rode the swells of the Atlantic and Pacific waters for centuries before the first steamship made its appearance. Adventure, gold, and power were the principal motivations of the reckless seamen who defied the elements in their passion for conquest. Now and then, though, dedicated missionaries were discovered riding along, determined also to conquer, to ``Go . . . into all the world and preach the gospel to every creature.''
 
 The first missionary to set foot on Japanese soil was a devout Roman Catholic, Francis Xavier, who arrived in 1549 with a band of Portuguese sailors.
 
@@ -291,36 +225,36 @@ Protestants, of course, wish it might have been a son of the Reformation who fir
 
 \pnum{p.\,15}But his message made sense, and weary listeners, tired of sin and corruption, fell humbly, gratefully at his feet. Many of his converts began to preach the message too, and after forty years there were those who still crusaded in the same vein. By then, in an annual report received by the general of the Jesuit order in Rome, a total of 200 churches, twenty hospitals, and 150 thousand converts was enumerated.
 
-Father Xavier’s ministry, of course, left much to be desired from a strictly evangelical point of view, but his Japanese converts were unaware of this. The redeeming factor (from that same viewpoint) lies in the fact that the association of the Christian religion with clean moral living was firmly established. Later, Catholic teachers dropped this emphasis.
+Father Xavier's ministry, of course, left much to be desired from a strictly evangelical point of view, but his Japanese converts were unaware of this. The redeeming factor (from that same viewpoint) lies in the fact that the association of the Christian religion with clean moral living was firmly established. Later, Catholic teachers dropped this emphasis.
 
 The idea, however, was deeply implanted, and generations later, when Protestant missionaries came demanding a high moral standard of conduct for their converts, Japanese Christians tended to view the movement as a revival of the old, rather than as an innovation of something new.
 
-Probably this concept was an important factor in Protestantism’s phenomenal growth in the years that followed. By 1972 there were twice as many Protestants as Catholics in Japan.\textsuperscript{1}
+Probably this concept was an important factor in Protestantism's phenomenal growth in the years that followed. By 1972 there were twice as many Protestants as Catholics in Japan.\textsuperscript{1}
 
-In 1582, a little more than three decades after Japan’s introduction to Christianity, a brilliant, ruthless dictator named Hideyoshi came into power. It was not long before he became suspicious of the “foreign religion” and began to expel priests and destroy churches. He ushered in an almost unbelievable era of persecution. Hundreds of Catholic Christians were put to death, and thousands more were exiled.
+In 1582, a little more than three decades after Japan's introduction to Christianity, a brilliant, ruthless dictator named Hideyoshi came into power. It was not long before he became suspicious of the ``foreign religion'' and began to expel priests and destroy churches. He ushered in an almost unbelievable era of persecution. Hundreds of Catholic Christians were put to death, and thousands more were exiled.
 
-\fnbox{Footnote 1: For a detailed study of this, see “Understanding Japan” by Dr. Lavern Snider at the close of this book (Appendix A). For further background on the religious life of Japan, read “Religions of Japan” written in 1950 by Miss Ruth Mylander, now deceased, who spent many years in Japan under the Free Methodist Missionary Board (Appendix B).}
+\fnbox{Footnote 1: For a detailed study of this, see ``Understanding Japan'' by Dr. Lavern Snider at the close of this book (Appendix A). For further background on the religious life of Japan, read ``Religions of Japan'' written in 1950 by Miss Ruth Mylander, now deceased, who spent many years in Japan under the Free Methodist Missionary Board (Appendix B).}
 \pnum{p.\,16}Hideyoshi was succeeded, following his death, by a professing Buddhist named Ieyasu. In turn, he conferred his office and power to a son, Hidetada, who saw — and probably promoted — a veritable reign of terror. Despicable tortures were introduced. For instance, men were sawed in pieces, and others were forced to stand beneath a deluge of near-boiling water that gushed from hot springs out of the bowels of the earth. It was believed that more than 275 thousand Christians were persecuted without mercy between 1614 and 1635.
 
-By then, Japan had entered a period of isolationism which was to last for 250 years. During that time, no one was allowed to leave the island; and except for a few friendly, peaceful Dutchmen, no outsider was allowed to land upon its shores. Martyrdom became common, while nominal Christians recanted by the thousands until it was believed that the “foreign religion” was stamped out completely. But Christianity hides best, not in caves and catacombs, but in the hearts of believers. The churches were closed, but the God of Abraham, Isaac, and Jacob never left the islands of Japan.
+By then, Japan had entered a period of isolationism which was to last for 250 years. During that time, no one was allowed to leave the island; and except for a few friendly, peaceful Dutchmen, no outsider was allowed to land upon its shores. Martyrdom became common, while nominal Christians recanted by the thousands until it was believed that the ``foreign religion'' was stamped out completely. But Christianity hides best, not in caves and catacombs, but in the hearts of believers. The churches were closed, but the God of Abraham, Isaac, and Jacob never left the islands of Japan.
 
-The great, overwhelming number of people, however, who had never come into close contact with the church considered the Christian religion an enemy of the people, and they hated it with a vengeance. What they didn’t understand was why its adherents were willing to undergo the suffering and death that had been imposed upon them. And this knowledge probably disturbed their peace of mind far more than they were willing to admit.
+The great, overwhelming number of people, however, who had never come into close contact with the church considered the Christian religion an enemy of the people, and they hated it with a vengeance. What they didn't understand was why its adherents were willing to undergo the suffering and death that had been imposed upon them. And this knowledge probably disturbed their peace of mind far more than they were willing to admit.
 
-Thousands of families fell into this category, and by the middle of the nineteenth century one such clan resided in Fukuoka Prefecture. This was an enterprising Buddhist family, the head of which was well known in his hometown of Yamada as Seizaburo Kawabe. The Kawabes’ second son, Teikichi, was born in 1864. He is the \textit{Brother Kawabe} of our story.
+Thousands of families fell into this category, and by the middle of the nineteenth century one such clan resided in Fukuoka Prefecture. This was an enterprising Buddhist family, the head of which was well known in his hometown of Yamada as Seizaburo Kawabe. The Kawabes' second son, Teikichi, was born in 1864. He is the \textit{Brother Kawabe} of our story.
 
-\pnum{p.\,17}Teikichi’s birth followed by just eleven years a critical event in Japanese history that was to change the whole life-style of the nation. Japan’s isolationism came to an end when a mighty battleship, proudly bearing the stars and stripes, came to rest in Tokyo Bay. It was an electrifying experience for the people of the island who expected the mammoth cannons to belch balls of fire and lead upon their cities. The armed vessel, however, was manned by a friendly admiral named Commodore Perry, who was determined to open the doors of Japan to a new epic of international fellowship, peace, and prosperity. And he did exactly that.
+\pnum{p.\,17}Teikichi's birth followed by just eleven years a critical event in Japanese history that was to change the whole life-style of the nation. Japan's isolationism came to an end when a mighty battleship, proudly bearing the stars and stripes, came to rest in Tokyo Bay. It was an electrifying experience for the people of the island who expected the mammoth cannons to belch balls of fire and lead upon their cities. The armed vessel, however, was manned by a friendly admiral named Commodore Perry, who was determined to open the doors of Japan to a new epic of international fellowship, peace, and prosperity. And he did exactly that.
 
 From that tense hour, Japan underwent an unprecedented process of change, an unbelievable era of progress in every area of its existence. And Teikichi Kawabe grew up with it.
 
 By the time Teikichi reached adolescence, his father sensed in him a certain restless ambition and marked aptitude for making money. And if it were not for the fact that he had been endowed with a remarkable bent for honesty, his youthful friends would have no doubt suffered severe losses in their little dealings with him.
 
-By 1880, when Teikichi reached the adventurous age of seventeen, the restless ambition that constantly dogged his steps succeeded in leading him away from his home, his father, and his older brothers and others to seek fame and fortune. Unlike the ambitious prodigal son in Jesus’ story, however, Teikichi had no intentions of wasting his substance in riotous living. He was determined to find the good life in the accumulation of wealth and the security it would provide.
+By 1880, when Teikichi reached the adventurous age of seventeen, the restless ambition that constantly dogged his steps succeeded in leading him away from his home, his father, and his older brothers and others to seek fame and fortune. Unlike the ambitious prodigal son in Jesus' story, however, Teikichi had no intentions of wasting his substance in riotous living. He was determined to find the good life in the accumulation of wealth and the security it would provide.
 
-The elder Kawabe knew there was little hope of deterring his son who had laid his plans well. So he sent him forth with his blessing, admonishing him to remain true always to his Buddhist faith. He was sure the granting of good fortune was the sole prerogative of the gods. At the same time he warned him to shun at all costs the Christian teachings which, with the opening of the nation’s doors, were experiencing revival. Teikichi promised to follow his father’s advice, for, intellectually, he was in accord with it. Spiritually, though, he had never sensed any degree of peace or benefit from his allegiance to Buddha.
+The elder Kawabe knew there was little hope of deterring his son who had laid his plans well. So he sent him forth with his blessing, admonishing him to remain true always to his Buddhist faith. He was sure the granting of good fortune was the sole prerogative of the gods. At the same time he warned him to shun at all costs the Christian teachings which, with the opening of the nation's doors, were experiencing revival. Teikichi promised to follow his father's advice, for, intellectually, he was in accord with it. Spiritually, though, he had never sensed any degree of peace or benefit from his allegiance to Buddha.
 
 \pnum{p.\,18}He went first to the bustling metropolis of Osaka to spread his wings. He reasoned well that to deal in the everyday necessities of life was the surest and speediest road to success. Hence, his first job of selling rice and candles was a lucrative venture. This humble sales position, however, was just a stepping-stone to the fulfillment of a magnificent dream — that of building a commercial empire of his own. And since that air castle was international in scope, he spent his spare hours studying the English language. He faced a problem in that he had no close associate with whom to communicate in the strange tongue; hence, he found his progress to be slow. It was too slow for the ambitious Teikichi, so he went to Tokyo in search of another position and a better opportunity to find practical assistance in his language study.
 
-He found what he was looking for in an American. But, alas, the man was a Christian missionary. Teikichi decided, though, that he could hurdle this obstacle by ignoring it and could capitalize on what he considered an excellent opportunity to learn to speak good English. And he accomplished his objective. How much this missionary influenced the later life of Teikichi is not known, but one cannot help believing that the Lord used His servant to pave the way for the young man’s eventual conversion.
+He found what he was looking for in an American. But, alas, the man was a Christian missionary. Teikichi decided, though, that he could hurdle this obstacle by ignoring it and could capitalize on what he considered an excellent opportunity to learn to speak good English. And he accomplished his objective. How much this missionary influenced the later life of Teikichi is not known, but one cannot help believing that the Lord used His servant to pave the way for the young man's eventual conversion.
 
 Teikichi made no outward move toward Christianity while in Japan. During his stay in Osaka, he adopted the
 
@@ -330,12 +264,12 @@ Teikichi made no outward move toward Christianity while in Japan. During his sta
 \markboth{Chapter 3: New World — New Life}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 3 ――}\par\vspace{4pt}
-{\LARGE\bfseries New World — New Life}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 3 }\par\vspace{5pt}
+{\LARGE New World — New Life}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,19–23}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,19}theory of a friend that "man is all." While this philosophy tended to lead him away from his former Buddhist teachings, it certainly couldn't direct him toward the cross of Christ. Neither did it help him spiritually, for he found no relief for his emptiness of heart. Unable to understand this, he assumed he had not yet reached a sufficient level of temporal success to warrant it, so he drove himself to higher heights. He decided finally to go to America.
 
@@ -403,12 +337,12 @@ He buried himself in his work and tried to forget his troubles. He even tried to
 \markboth{Chapter 4: Adjustments}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 4 ――}\par\vspace{4pt}
-{\LARGE\bfseries Adjustments}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 4 }\par\vspace{5pt}
+{\LARGE Adjustments}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,24–29}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,24}dreams in the night, until he actually feared for his sanity.
 
@@ -478,12 +412,12 @@ It should be noted here that, later, when Brother Kawabe arrived back in Japan, 
 \markboth{Chapter 5: Missionary to Japan}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 5 ――}\par\vspace{4pt}
-{\LARGE\bfseries Missionary to Japan}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 5 }\par\vspace{5pt}
+{\LARGE Missionary to Japan}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,30–34}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,30}later he stated that the promise of Acts 16:31, "Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house," became his promise too, for \textit{he was a believer.}"
 
@@ -543,12 +477,12 @@ Ryuko had an older sister, the wife of a Christian businessman in Osaka, who lat
 \markboth{Chapter 6: A Changing Country}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 6 ――}\par\vspace{4pt}
-{\LARGE\bfseries A Changing Country}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 6 }\par\vspace{5pt}
+{\LARGE A Changing Country}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,35–40}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,35}she was baptized.
 
@@ -623,12 +557,12 @@ At Takasago, on the Banshu District, the chief of police, who has been intereste
 \markboth{Chapter 7: Loyal Free Methodist}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 7 ――}\par\vspace{4pt}
-{\LARGE\bfseries Loyal Free Methodist}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 7 }\par\vspace{5pt}
+{\LARGE Loyal Free Methodist}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,41–52}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,41}clearly converted at a recent meeting held by Mr. Kawabe. He was so deeply in earnest that he requested baptism at once, and accordingly he was baptized in the river at eleven o'clock the same night. His joy is unbounded over his new experience.
 
@@ -696,7 +630,7 @@ With the work moving along well in Fukura, a burden for the teeming thousands of
 \platefigure{../images/bk-plate-47.jpg}{Historical Photograph Plate (Original p.\,47)}{The Kawabes had this photo taken "in grateful memory of our visit to America."}
 \platefigure{../images/bk-plate-48.jpg}{Historical Photograph Plate (Original p.\,48)}{Dr. Tetsuji Tsuchiyama and family in 1920. He became superintendent of the Japan Conference when Brother Kawabe resigned.}
 \platefigure{../images/bk-plate-49.jpg}{Historical Photograph Plate (Original p.\,49)}{The Kawabes, Christmas 1940 / The first seminary building in Osaka, erected in 1922}
-\platefigure{../images/bk-plate-50.jpg}{Historical Photograph Plate (Original p.\,50)}{The first mission home, left, and girls’ dorm, destroyed in World War II / The college and seminary campus was completely destroyed during World War II. Thinking it a factory complex, it was bombed three times by the American Air Force.}
+\platefigure{../images/bk-plate-50.jpg}{Historical Photograph Plate (Original p.\,50)}{The first mission home, left, and girls' dorm, destroyed in World War II / The college and seminary campus was completely destroyed during World War II. Thinking it a factory complex, it was bombed three times by the American Air Force.}
 \platefigure{../images/bk-plate-51.jpg}{Historical Photograph Plate (Original p.\,51)}{Nipponbashi church, damaged by fire bombs in 1945 — the only building in the area that remained standing / The Kawabes, 1951. He was eighty-eight and she was seventy-seven.}
 \platefigure{../images/bk-plate-52.jpg}{Historical Photograph Plate (Original p.\,52)}{The library, the newest building on the present Osaka Christian College campus / Dr. Kaneo Oda (in 1952), first General Superintendent (Bishop) of the Japan General Conference / The Reverend T. Uzaki, present General Superintendent (Bishop) of the Japan General Conference}
 \clearpage
@@ -705,16 +639,16 @@ With the work moving along well in Fukura, a burden for the teeming thousands of
 \markboth{Chapter 8: Osaka}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 8 ――}\par\vspace{4pt}
-{\LARGE\bfseries Osaka}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 8 }\par\vspace{5pt}
+{\LARGE Osaka}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,53–57}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,53}Leaving the Fukura church in good hands, Brother Kawabe — in the pattern established by Paul — moved on to other fields. Hence, we find him evangelizing in the city of Osaka in the early spring of 1903.
 
-His excellent wife, Ryuko, was a most efficient helper. Not only was she gifted with a beautiful soprano voice which she dedicated wholly to the Lord, but her ability to speak and teach English was an invaluable asset to her husband’s ministry. One of her students became the mayor of Tokyo, and another became president of Hosei University. For twenty-five years, she taught a Bible class at her husband’s church, with as many as 120 women in attendance. Twice during her lifetime she visited America.
+His excellent wife, Ryuko, was a most efficient helper. Not only was she gifted with a beautiful soprano voice which she dedicated wholly to the Lord, but her ability to speak and teach English was an invaluable asset to her husband's ministry. One of her students became the mayor of Tokyo, and another became president of Hosei University. For twenty-five years, she taught a Bible class at her husband's church, with as many as 120 women in attendance. Twice during her lifetime she visited America.
 
 The year 1903 was an excellent time for the Kawabes to begin their work in Osaka. An all-Japan exposition was in progress in the Tennoji area of the city, and there they ministered to great numbers of people every day.
 
@@ -722,11 +656,11 @@ Interest and response were exceptionally good, but how to follow up converts at 
 
 He found a house for rent near Tanamizu Bashi. There was no way of knowing then whether he could establish a church in a dwelling, but he hoped to use the building as a type of counseling center, a place to which he would direct his converts and others who were showing interest in the gospel. He took a short-time lease on the property, hurriedly equipped it the best he could to serve his purpose, and invited the people to meet him there at certain hours. He wondered whether any would appear.
 
-\pnum{p.\,54}He didn’t wonder long. The people came — first a few, then more and more until the facility was packed. Fortunately, he was able to rent the place next door. Apparently these residences were joined together, for years later Brother Kawabe wrote that by knocking out a partition between the two houses, a much larger area in which to hold services was possible. The work went well, and soon this facility was inadequate too. The experiment, however, taught the ambitious missionary two important facts. First, the people were in earnest in their desire to learn more about God, and second, the establishment of a permanent place of worship was necessary to the continuing success of the venture. But the financing of such a project was not yet realistic.
+\pnum{p.\,54}He didn't wonder long. The people came — first a few, then more and more until the facility was packed. Fortunately, he was able to rent the place next door. Apparently these residences were joined together, for years later Brother Kawabe wrote that by knocking out a partition between the two houses, a much larger area in which to hold services was possible. The work went well, and soon this facility was inadequate too. The experiment, however, taught the ambitious missionary two important facts. First, the people were in earnest in their desire to learn more about God, and second, the establishment of a permanent place of worship was necessary to the continuing success of the venture. But the financing of such a project was not yet realistic.
 
-The next step was to open a large evangelistic hall — another temporary measure. Although this hall provided sufficient room to accommodate great congregations, the atmosphere produced by the stark, boxlike structure was hardly conducive to the best in spiritual worship. However, Kawabe’s fervent preaching and effectual praying, along with Mrs. Kawabe’s quiet counseling and behind-the-scenes ministry, overcame this obstacle until they were able to move their congregation to a satisfactory church plant at Nipponbashi.
+The next step was to open a large evangelistic hall — another temporary measure. Although this hall provided sufficient room to accommodate great congregations, the atmosphere produced by the stark, boxlike structure was hardly conducive to the best in spiritual worship. However, Kawabe's fervent preaching and effectual praying, along with Mrs. Kawabe's quiet counseling and behind-the-scenes ministry, overcame this obstacle until they were able to move their congregation to a satisfactory church plant at Nipponbashi.
 
-As John Wesley told his preachers they had nothing to do but save souls, so pastoring, teaching, and building the Nipponbashi congregation was central in Brother Kawabe’s labors of love — a ministry that involved every facet of evangelism and every area of Christian service. As the church grew, he established outposts which he called evangelistic halls. These preaching points were extensions of the main church, and it is amazing to see how the Free Methodist work suddenly began to grow.
+As John Wesley told his preachers they had nothing to do but save souls, so pastoring, teaching, and building the Nipponbashi congregation was central in Brother Kawabe's labors of love — a ministry that involved every facet of evangelism and every area of Christian service. As the church grew, he established outposts which he called evangelistic halls. These preaching points were extensions of the main church, and it is amazing to see how the Free Methodist work suddenly began to grow.
 
 \pnum{p.\,55}In October 1903, the outreach ministry began in earnest with an evangelistic point created at Sumoto. Exactly one year later, October 1904, another hall was established at Shimodera Machi; in 1907 still another appeared at Akashi, and others followed. Finally, it became evident that Brother Kawabe had founded the largest Free Methodist church in the world. Also, it was the largest Christian congregation in the city, as the following excerpt from a paper written at that time relates:
 
@@ -736,7 +670,7 @@ By the time World War I was winding down in 1918, the whole world was undergoing
 
 \pnum{p.\,56}In 1921 a Japanese Free Methodist Conference was initiated, and Brother Kawabe became the superintendent. Leading up to this dramatic step in the work, it had become evident that a much too heavy load was being placed upon the shoulders of this one man. It was then that the church leaders in America began to seek for a well-trained missionary/educator to assist him.
 
-The man for the hour was a Japanese-born, highly trained man, who like Brother Kawabe had gone to America to get rich and there had found the riches of God in Christ Jesus. This man, who later was to become well known in Free Methodist missionary circles, was Tetsuji Tsuchiyama. Tsuchiyama was graduated from a Christian college in Pasadena, California, then went on to complete the three-year course at Drew Theological Seminary. Later, he received a master’s degree in theology at Princeton, after which he went to Palestine to do further research. Still later he was awarded the doctor of divinity degree from his alma mater.
+The man for the hour was a Japanese-born, highly trained man, who like Brother Kawabe had gone to America to get rich and there had found the riches of God in Christ Jesus. This man, who later was to become well known in Free Methodist missionary circles, was Tetsuji Tsuchiyama. Tsuchiyama was graduated from a Christian college in Pasadena, California, then went on to complete the three-year course at Drew Theological Seminary. Later, he received a master's degree in theology at Princeton, after which he went to Palestine to do further research. Still later he was awarded the doctor of divinity degree from his alma mater.
 
 Tetsuji Tsuchiyama joined the Free Methodist Church in 1917 and accepted an offer from the Missionary Board to go to Osaka as soon as his seminary training at Drew was completed. He was to relieve Brother Kawabe of his school responsibility, and assist generally in the work. This he did. It was some time later that he returned to America for further training.
 
@@ -744,24 +678,24 @@ Brother Kawabe had established the first Free Methodist school in Osaka for the 
 
 \pnum{p.\,57}However, Kawabe was not an educator in the same sense and degree as was Tetsuji Tsuchiyama, who assumed direction of the school. The former planted, watered, and cultivated; Tsuchiyama took over and finally reaped the harvest. Both men served in their own way and time with great distinction. Tsuchiyama was welcomed to Japan by Brother Kawabe, and immediately the administration of the school in Osaka was his.
 
-During his first year back in Japan, Tsuchiyama supplied the Nipponbashi church while Brother Kawabe took a year off to visit America again and pursue further study on his own. When he returned to Japan, the two men agreed that both the location and the buildings of the School for Evangelists were inadequate, and a determined search for something better began. There was a small park for sale just outside the city, which the men were able to purchase, and a building program was soon underway. Eventually classrooms, chapel, dining area, a publishing house, two dormitories, and four teachers’ residences were completed. Osaka was growing, and soon the city surrounded the school. Today one can hardly believe it ever stood out in the country.
+During his first year back in Japan, Tsuchiyama supplied the Nipponbashi church while Brother Kawabe took a year off to visit America again and pursue further study on his own. When he returned to Japan, the two men agreed that both the location and the buildings of the School for Evangelists were inadequate, and a determined search for something better began. There was a small park for sale just outside the city, which the men were able to purchase, and a building program was soon underway. Eventually classrooms, chapel, dining area, a publishing house, two dormitories, and four teachers' residences were completed. Osaka was growing, and soon the city surrounded the school. Today one can hardly believe it ever stood out in the country.
 
-In 1922 the name of the school was changed to Japan Free Methodist Seminary, and an entrance requirement — completion of middle school, eleventh year — was established. Before that, the only requirement for registration was to be “called” to evangelism.
+In 1922 the name of the school was changed to Japan Free Methodist Seminary, and an entrance requirement — completion of middle school, eleventh year — was established. Before that, the only requirement for registration was to be ``called'' to evangelism.
 
 By then, the church in America had for some time
 
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{Chapter 9: “The Stormy Thirties”}
-\markboth{Chapter 9: “The Stormy Thirties”}{}
+\addcontentsline{toc}{chapter}{Chapter 9: ``The Stormy Thirties''}
+\markboth{Chapter 9: ``The Stormy Thirties''}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 9 ――}\par\vspace{4pt}
-{\LARGE\bfseries “The Stormy Thirties”}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 9 }\par\vspace{5pt}
+{\LARGE ``The Stormy Thirties''}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,58–62}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,58}been sending missionaries to assist in the work. In a group photograph of the first annual conference of the Japan Free Methodist Church (1923) are pictured Lillian Pickens, Gertrude Aylard, Minnie K. Hessler, the Reverend and Mrs. H. H. Wagner, the Reverend and Mrs. Roy Millikan, and the Reverend and Mrs. W. B. Olmstead. Mr. Olmstead was then the general missionary secretary of the church.
 
@@ -819,12 +753,12 @@ American missionaries scurried home, of course, but they would return in time, a
 \markboth{Chapter 10: The War Years}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 10 ――}\par\vspace{4pt}
-{\LARGE\bfseries The War Years}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 10 }\par\vspace{5pt}
+{\LARGE The War Years}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,63–69}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,63}1906 Rev. and Mrs. Sherman E. Cooper
 
@@ -926,12 +860,12 @@ This closing statement was strangely and profoundly prophetic.
 \markboth{Chapter 11: Coronation}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Chapter 11 ――}\par\vspace{4pt}
-{\LARGE\bfseries Coronation}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\begin{flushleft}
+\sectionlabel{Chapter 11 }\par\vspace{5pt}
+{\LARGE Coronation}\par\vspace{6pt}
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,70–75}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,70}When the war ended, Brother Kawabe had reached the age of eighty-one, but nine excellent years were yet to be his before the Lord would call him home. He continued to preach. His advanced age, his tender spirit, his clear mental faculties, and his robust body gave power to his message and strength to his testimony. So, somewhat in the pattern of Oliver Wendell Holmes's \textit{Wonderful One-Hoss Shay} — being equally strong in all his parts — he was to live on until old age would finally make its inevitable claim on him.
 
@@ -970,18 +904,21 @@ Mitsu Kawabe wrote that his father was transferred to his heavenly reward at 11:
 "He really fought a good fight," the son stated proudly. "He finished the course and kept the faith. He deserves a crown of righteousness."
 
 \clearpage
+\begingroup
+\setstretch{1.14}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{Appendix A: Understanding Japan}
 \markboth{Appendix A: Understanding Japan}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Appendix A ――}\par\vspace{4pt}
-{\LARGE\bfseries Understanding Japan}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{Appendix A }\par\vspace{5pt}
+{\LARGE Understanding Japan}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}by K. Lavern Snider}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,76–87}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,76}Who can understand Japan? To understand and describe a nation in terms of geographical features and economic progress is relatively an easy task. But a nation in essence is its people with their history, their culture, their sense of identity, responsibility, and destiny.
 
@@ -1075,18 +1012,20 @@ During the past 114 years of Christianity in Japan the influence of the Christia
 8. Aikawa and Leavenworth, \textit{The Mind of Japan}, ix.
 
 \clearpage
+\endgroup
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{Appendix B: Religions of Japan}
 \markboth{Appendix B: Religions of Japan}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Appendix B ――}\par\vspace{4pt}
-{\LARGE\bfseries Religions of Japan}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{Appendix B }\par\vspace{5pt}
+{\LARGE Religions of Japan}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}by Ruth Mylander}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,88–91}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,88}The Japanese are a very religious people, and symbols of worship are to be found everywhere. The principal religions are Shintoism and Buddhism. Shintoism, meaning "the way of the gods," is the primitive or original religion of Japan. It has no moral teaching except patriotism and veneration of the ancestors. It has no theory as to a future state of rewards and punishments and makes no appeal to reason or emotion.
 
@@ -1118,13 +1057,13 @@ Confucianism, "the way of the sage," came from China in the fifth century. It is
 \markboth{Appendix C: Free Methodism and the United Church of Japan}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\small\color{kawabegold}―― Appendix C ――}\par\vspace{4pt}
-{\LARGE\bfseries Free Methodism and the United Church of Japan}\par\vspace{6pt}
+\begin{flushleft}
+\sectionlabel{Appendix C }\par\vspace{5pt}
+{\LARGE Free Methodism and the United Church of Japan}\par\vspace{6pt}
 {\normalsize\itshape\color{kawabemuted}by Byron S. Lamson}\par\vspace{4pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
+\sectionrule\par
 \vspace{4pt}{\scriptsize\color{kawabemuted}Original pp.\,92–96}\par
-\end{center}\vspace{8pt}
+\end{flushleft}\vspace{6pt}
 
 \pnum{p.\,92}At its 1952 annual session, the conference of the Japan Free Methodist Church voted to withdraw from the Kyodan, the United Church of Japan. This is the story behind that historic action.
 
@@ -1175,10 +1114,10 @@ The conference discussed the recommendation from many angles. When the vote was 
 \markboth{Back Cover \& About the Author}{}
 \thispagestyle{plain}
 \vspace*{4pt}
-\begin{center}
-{\LARGE\bfseries Back Cover \& About the Author}\par\vspace{6pt}
-{\color{kawabeaccent}\rule{26mm}{0.7pt}}\par
-\end{center}\vspace{8pt}
+\begin{flushleft}
+{\LARGE Back Cover \& About the Author}\par\vspace{6pt}
+\sectionrule\par
+\end{flushleft}\vspace{6pt}
 
 \noindent\fcolorbox{kawabegold}{kawabepaper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\vspace{2mm}
 The book tells of Kawabe's coming to America in the year 1885, searching for fame and fortune. He is successful, but it doesn't satisfy the emptiness in his heart. The events surrounding the death of a wealthy friend's son make him realize that riches do not provide inner happiness. Kawabe finds Christ and returns to Japan with a burning desire to share the good news with his countrymen. Despite overwhelming odds — but with a great faith in God — Kawabe forged out Free Methodism in Japan, especially in Osaka where he founded the school that became Osaka Christian College.

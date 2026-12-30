@@ -9,7 +9,7 @@ The GitHub Pages library includes English and Japanese web readers and searchabl
 
 ## Rebuild the PDFs
 
-Install Tectonic and make Georgia, Hiragino Mincho ProN W3/W6, Hiragino Kaku Gothic ProN W3/W6, and Arial Unicode MS available to the engine. Run this from the checkout root so the LaTeX files can resolve the illustrations under `images/`.
+Install Tectonic and make Baskerville, Avenir Next, Hiragino Mincho ProN W3/W6, Hiragino Kaku Gothic ProN W3/W6, and Arial Unicode MS available to the engine. Run this from the checkout root so the LaTeX files can resolve the illustrations under `images/`.
 
 ```sh
 cd latex
@@ -17,6 +17,8 @@ for source in *.tex; do
     tectonic -o .. "$source" || exit 1
 done
 ```
+
+The four editions share page geometry, fonts, folios, and photo plate formatting in [kawabe-book.sty](latex/kawabe-book.sty).
 
 For text corrections, update the corresponding HTML reader and LaTeX source together, then rebuild the PDF. GitHub Pages serves the checked-in HTML and PDFs directly.
 

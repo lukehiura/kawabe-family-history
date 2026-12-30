@@ -1,0 +1,103 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{kawabe-book}[2026/12/29 Kawabe archive book design]
+
+\RequirePackage[top=19mm,bottom=21mm,left=18mm,right=18mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{setspace}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+
+\setmainfont{Baskerville}
+\setsansfont{Avenir Next}
+\setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}
+\setCJKsansfont[BoldFont={Hiragino Kaku Gothic ProN W6}]{Hiragino Kaku Gothic ProN W3}
+\newfontfamily\jpfont{Hiragino Mincho ProN W3}
+\setCJKfamilyfont{fallback}{Arial Unicode MS}
+\XeTeXlinebreakskip=0pt plus 1pt
+\xeCJKsetcharclass{"2010}{"2027}{0}
+
+\definecolor{kawabeink}{HTML}{172323}
+\definecolor{kawabemuted}{HTML}{495858}
+\definecolor{kawabeaccent}{HTML}{23544E}
+\definecolor{kawabegold}{HTML}{79592E}
+\definecolor{kawabeframe}{HTML}{C6D0C9}
+\definecolor{kawabepaper}{HTML}{F5F4ED}
+
+\RequirePackage[unicode,colorlinks=true,linkcolor=kawabeink,urlcolor=kawabeaccent,citecolor=kawabeaccent]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+\color{kawabeink}
+\raggedbottom
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+
+\renewcommand*\@pnumwidth{2.1em}
+\renewcommand*\@tocrmarg{3em}
+\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{2.2em}}
+
+\newcommand{\bookcontents}{%
+  \clearpage
+  \begingroup
+  \small\setstretch{0.94}\setlength{\parskip}{0pt}%
+  \titlespacing*{\chapter}{0pt}{0pt}{8pt}%
+  \tableofcontents
+  \clearpage
+  \endgroup
+}
+
+\newcommand{\bookrunning}[1]{%
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\color{kawabemuted}\nouppercase{\leftmark}}
+  \fancyfoot[L]{\scriptsize\sffamily\color{kawabemuted}#1}
+  \fancyfoot[R]{\small\sffamily\color{kawabemuted}\thepage}
+  \renewcommand{\headrulewidth}{0.3pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{kawabeframe}\leaders\hrule height \headrulewidth\hfill}}
+  \renewcommand{\chaptermark}[1]{\markboth{##1}{}}
+  \fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[R]{\small\sffamily\color{kawabemuted}\thepage}
+    \renewcommand{\headrulewidth}{0pt}%
+  }%
+}
+
+\newcommand{\sectionlabel}[1]{{\small\sffamily\color{kawabegold}#1}}
+\newcommand{\sectionrule}{{\color{kawabeaccent}\rule{20mm}{0.5pt}}}
+\newcommand{\pnum}[1]{{\scriptsize\sffamily\color{kawabemuted}\,[#1]\,}}
+
+\newenvironment{booktitle}{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \raggedright
+  \vspace*{9mm}%
+  {\color{kawabeaccent}\rule{\textwidth}{0.8pt}}\par
+  \vspace{8mm}%
+}{%
+  \end{titlepage}
+  \hypersetup{pageanchor=true}%
+}
+
+\newcommand{\platefigure}[3]{%
+  \clearpage
+  \thispagestyle{plain}
+  \vspace*{\fill}
+  \noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=0.9\linewidth,height=0.76\textheight,keepaspectratio]{#1}\par
+    \vspace{4mm}
+    \begin{minipage}{0.9\linewidth}
+      \raggedright\footnotesize
+      \sectionlabel{#2}\par\smallskip
+      #3
+    \end{minipage}%
+  \end{minipage}\par
+  \vspace*{\fill}
+  \clearpage
+}
