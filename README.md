@@ -24,6 +24,8 @@ For text corrections, update the corresponding HTML reader and LaTeX source toge
 
 ## Source coverage
 
-*Nihonbashi Pulpit* includes 321 photographed pages across 30 sermons. The editions mark the ten printed pages absent from the photographs (96–97, 172–173, 256–257, 264–265, and 294–295) and reference the National Diet Library copy.
+*Nihonbashi Pulpit* includes 331 original text pages across 30 sermons. The family copy supplies 321 photographed pages. The Japanese transcription and English translation of the other ten pages use the [National Diet Library scan of the 1934 printing](https://dl.ndl.go.jp/pid/1030720), DOI 10.11501/1030720. Both editions give the exact split-PDF locations in their source notes.
+
+The English reading edition includes a voice and continuity pass centered on sermons 27–30 and an editorial appendix. The [previous English text and its detailed per-sermon review notes](https://github.com/lukehiura/kawabe-family-history/blob/646387f/latex/kawabe-vol1-nipponbashi-kodan-en.tex) are available in the repository history. The photograph plates, colophon, and inscription reproduce the family copy.
 
 *Brother Kawabe* uses IMG_9185 through IMG_9280, from the front cover through the back cover. IMG_9217 is a second exposure of page 34. That page appears once in each edition. The portrait postcard is additional archival material.

@@ -33,3 +33,4 @@ html[lang="ja"] .book-edition .book main {
 .book-edition .book main > h2 { line-height: 1.22; }
 .book-edition .reader-intro .eyebrow { font-family: system-ui, sans-serif; }
 .book-edition .book figcaption { font-size: .9em; margin-top: .5em; }
+.book-edition .source-page { color: var(--muted); font: .65em/1 system-ui, sans-serif; white-space: nowrap; margin-inline: .2em; }
